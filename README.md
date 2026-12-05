@@ -6,7 +6,7 @@
 
 **Live:** https://quantumcheck.shortcut-computerguy.workers.dev
 
-![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Containers-F38020?logo=cloudflare&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Containers-F38020?logo=cloudflare&logoColor=white)  ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## Wat wordt getest (echte TLS-handshakes op poort 443)
 - TLS 1.3-ondersteuning
@@ -61,3 +61,7 @@ QuantumCheck performs real TLS handshakes on port 443 to see whether a server su
 - API: `GET /api/scan?domain=example.com`
 - Deploy: every push to `main` is built and deployed by Cloudflare Workers Builds (Worker + Cloudflare Container). The Dockerfile also runs on Fly.io, Render, Railway or any VPS.
 - Safety: port 443 only, public IPs only (SSRF protection), rate limited and cached.
+
+## Licentie / License
+
+MIT, zie [LICENSE](LICENSE).
