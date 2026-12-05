@@ -4,6 +4,8 @@
 
 **EN:** Is your website quantum-ready? QuantumCheck checks whether a domain supports post-quantum TLS key exchange (such as X25519MLKEM768). [English summary below.](#english)
 
+**Live:** https://quantumcheck.shortcut-computerguy.workers.dev
+
 ![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Containers-F38020?logo=cloudflare&logoColor=white)
 
 ## Wat wordt getest (echte TLS-handshakes op poort 443)
