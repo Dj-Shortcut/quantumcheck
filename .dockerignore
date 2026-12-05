@@ -1,0 +1,5 @@
+.git
+*.md
+node_modules
+.wrangler
+src

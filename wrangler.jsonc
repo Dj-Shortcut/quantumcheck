@@ -1,0 +1,16 @@
+{
+  "name": "quantumcheck",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./web" },
+  "containers": [
+    { "class_name": "Scanner", "image": "./Dockerfile", "instance_type": "basic", "max_instances": 2 }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "SCANNER", "class_name": "Scanner" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Scanner"] }],
+  "observability": { "enabled": true }
+  // Eigen domein: voeg toe na de eerste deploy, bijvoorbeeld
+  // "routes": [{ "pattern": "quantumcheck.nl", "custom_domain": true }]
+}
