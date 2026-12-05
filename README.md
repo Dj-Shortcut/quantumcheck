@@ -6,7 +6,7 @@
 
 **Live:** https://quantumcheck.shortcut-computerguy.workers.dev
 
-![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Containers-F38020?logo=cloudflare&logoColor=white)  ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Containers-F38020?logo=cloudflare&logoColor=white)  ![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)
 
 ## Wat wordt getest (echte TLS-handshakes op poort 443)
 - TLS 1.3-ondersteuning
@@ -64,4 +64,8 @@ QuantumCheck performs real TLS handshakes on port 443 to see whether a server su
 
 ## Licentie / License
 
-MIT, zie [LICENSE](LICENSE).
+GNU Affero General Public License v3.0 (AGPL-3.0), zie [LICENSE](LICENSE).
+
+**NL:** Je mag de code gebruiken, aanpassen en delen. Draai je een aangepaste versie als website of dienst, dan moet je de broncode van die versie ook beschikbaar maken voor de gebruikers.
+
+**EN:** You may use, modify and share this code. If you run a modified version as a website or service, you must make its source code available to its users.
