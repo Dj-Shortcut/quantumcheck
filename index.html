@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumCheck: is je website quantum-ready?</title>
+<meta name="description" content="Test gratis of je domein post-quantum TLS-sleuteluitwisseling ondersteunt (X25519MLKEM768).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%2334d3a6'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%2334d3a6' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%2334d3a6' stroke-width='2' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%2334d3a6' stroke-width='2' transform='rotate(120 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="dot"></span>QuantumCheck</a>
+  <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-i18n="eyebrow">Post-quantum security scanner</p>
+    <h1 data-i18n="title">Is je website quantum-ready?</h1>
+    <p class="lead" data-i18n="lead">Controleer of je domein post-quantum TLS-sleuteluitwisseling ondersteunt. We doen echte TLS 1.3-handshakes met hybride ML-KEM-groepen.</p>
+    <form id="form" class="scan" autocomplete="off">
+      <input id="domain" name="domain" type="text" inputmode="url" spellcheck="false" placeholder="example.com" aria-label="Domein" required>
+      <button id="go" type="submit" data-i18n="scan">Scan domein</button>
+    </form>
+    <p class="examples"><span data-i18n="try">Probeer:</span>
+      <a href="?d=cloudflare.com">cloudflare.com</a>
+      <a href="?d=google.com">google.com</a>
+      <a href="?d=github.com">github.com</a>
+    </p>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="result" class="result" hidden>
+    <div class="verdict" id="verdict">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="ringbar"/></svg><span id="score">0</span></div>
+      <div>
+        <p class="vdomain" id="vdomain"></p>
+        <h2 id="vtitle"></h2>
+        <p id="vtext"></p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="kex">Sleuteluitwisseling</h3>
+        <ul class="checks" id="groups"></ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="conn">Verbinding</h3>
+        <dl id="conn"></dl>
+      </div>
+      <div class="card">
+        <h3 data-i18n="cert">Certificaat</h3>
+        <dl id="cert"></dl>
+      </div>
+    </div>
+    <p class="meta" id="meta"></p>
+    <div class="actions">
+      <button id="rescan" class="ghost" type="button" data-i18n="rescan">Opnieuw scannen</button>
+      <button id="share" class="ghost" type="button" data-i18n="share">Link kopiëren</button>
+    </div>
+  </section>
+
+  <section class="explain">
+    <div>
+      <h3 data-i18n="q1">Waarom is dit belangrijk?</h3>
+      <p data-i18n="a1">Aanvallers kunnen versleuteld verkeer nu opslaan en later ontsleutelen zodra er krachtige quantumcomputers zijn ("harvest now, decrypt later"). Post-quantum sleuteluitwisseling beschermt je verkeer daar vandaag al tegen.</p>
+    </div>
+    <div>
+      <h3 data-i18n="q2">Wat is X25519MLKEM768?</h3>
+      <p data-i18n="a2">Een hybride methode: klassieke X25519 gecombineerd met ML-KEM-768 (NIST FIPS 203). De verbinding is veilig zolang een van de twee niet gebroken is. Chrome, Firefox, Safari en Edge gebruiken hem al standaard.</p>
+    </div>
+    <div>
+      <h3 data-i18n="q3">Hoe zet ik het aan?</h3>
+      <p data-i18n="a3">Vaak volstaat een update: OpenSSL 3.5+, nginx of Apache daarop gebouwd, Caddy 2.10+, Go 1.24+, of een CDN zoals Cloudflare. Controleer daarna opnieuw met deze scanner.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="foot">QuantumCheck test alleen de publieke TLS-handshake op poort 443. Er wordt niets opgeslagen behalve een korte cache van het resultaat.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
